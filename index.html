@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SWARN TVS RAPID SERVICE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 15px;
+    }
+    .box {
+      max-width: 400px;
+      background: white;
+      padding: 20px;
+      margin: auto;
+      border-radius: 10px;
+    }
+    h2 {
+      text-align: center;
+      color: red;
+    }
+    input, textarea, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    button {
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+    #msg {
+      text-align: center;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>SWARN TVS RAPID SERVICE</h2>
+
+  <form id="form">
+    <input type="text" name="date" id="date" readonly>
+
+    <input type="text" name="customer_name" placeholder="Customer Name" required>
+
+    <input type="number" name="mobile" placeholder="Customer Mobile No" required>
+
+    <input type="text" name="vehicle_no" placeholder="Vehicle Registration No" required>
+
+    <input type="text" name="filler_name" placeholder="Filler Name" required>
+
+    <textarea name="complaint" placeholder="Complaint" required></textarea>
+
+    <select name="priority" required>
+      <option value="">Select Priority</option>
+      <option>Low</option>
+      <option>Medium</option>
+      <option>High</option>
+    </select>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="msg"></div>
+</div>
+
+<script>
+  document.getElementById("date").value = new Date().toLocaleString();
+
+  const scriptURL = "https://script.google.com/macros/s/AKfycbyvC931WKzOO5fIlncqRLE6z0nkW4gJ3NI4R8afjqTI3Sv21snPEgoJJjx0Ujoze7idtw/exec";
+
+  document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault();
+    fetch(scriptURL, {
+      method: "POST",
+      body: new FormData(e.target)
+    })
+    .then(() => {
+      document.getElementById("msg").innerHTML = "✅ Data Saved Successfully";
+      e.target.reset();
+    })
+    .catch(() => {
+      document.getElementById("msg").innerHTML = "❌ Error, Try Again";
+    });
+  });
+</script>
+
+</body>
+</html>
